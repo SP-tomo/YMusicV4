@@ -5,7 +5,7 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout YMusicV4
         uses: actions/checkout@v4
@@ -48,6 +48,7 @@ jobs:
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
+            FRAMEWORK_SEARCH_PATHS='$(SRCROOT)/../iosAppKotlin/build/bin/iosArm64/releaseFramework $(SRCROOT)/../iosAppKotlin/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME) $(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)' \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
