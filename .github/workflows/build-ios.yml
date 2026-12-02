@@ -33,7 +33,7 @@ jobs:
           FFMPEG_REF=$(sed -n 's/^ *FFMPEG_BUILD_REF: //p' YMusicV4/.github/workflows/release.yml | tr -d '[:space:]')
           git -C ffmpeg-build checkout "$FFMPEG_REF"
           cd ffmpeg-build
-          scripts/build-ios.sh
+          scripts/build-ios.sh iphoneos
 
       - name: Build unsigned iOS app
         working-directory: YMusicV4
