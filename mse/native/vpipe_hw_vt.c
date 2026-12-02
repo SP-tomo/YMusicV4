@@ -13,6 +13,8 @@
 
 #include <pthread.h>
 #include <stdlib.h>
+// ファイル先頭付近（他の #include と並べて追加）
+#include <TargetConditionals.h>
 
 /* VP9 decodes on a session instead: ffmpeg's VideoToolbox hwaccel on native vp9 SIGILLs. */
 static const AVCodec *vt_decoder(enum AVCodecID id)
@@ -64,7 +66,10 @@ static void vp9_probe(void)
 {
 #if defined(__aarch64__) && !TARGET_OS_SIMULATOR
     if (__builtin_available(macOS 11.0, iOS 26.2, *)) {
+        // 67行目付近
+#if TARGET_OS_OSX
         VTRegisterSupplementalVideoDecoderIfAvailable(kCMVideoCodecType_VP9);
+#endif
         g_vp9 = VTIsHardwareDecodeSupported(kCMVideoCodecType_VP9) ? 1 : 0;
     }
 #endif

@@ -8,6 +8,8 @@
 #import <stdint.h>
 #import <stdlib.h>
 #import <string.h>
+// ファイル先頭付近（他の #include / #import と並べて追加）
+#include <TargetConditionals.h>
 
 struct MseVtDec {
     VTDecompressionSessionRef session;
@@ -223,7 +225,10 @@ void *mse_vt_dec_open_vp9(const uint8_t *extradata, int extradata_n, int profile
     }
     /* Without the supplemental decoder (iOS before 26.2) the session may not open: VP9 goes software. */
     if (__builtin_available(macOS 11.0, iOS 26.2, *)) {
+        // 226行目付近
+#if TARGET_OS_OSX
         VTRegisterSupplementalVideoDecoderIfAvailable(kCMVideoCodecType_VP9);
+#endif
         mse_critf(MSE_LOG_INFO, "mse-v vt-dec vp9 hw=%d",
                  (int)VTIsHardwareDecodeSupported(kCMVideoCodecType_VP9));
     }
